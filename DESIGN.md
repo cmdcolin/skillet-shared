@@ -7,6 +7,8 @@ rules, and the outline button the two share is a `CROSS_REPO_SYNC` region.
 ## Shape
 
 - Every button has a 1px border and the `--ctl-radius` corner.
+- A menu, popover or sheet takes `--surface-radius`, and a modal card takes
+  `--card-radius`.
 - A borderless glyph or word is for marks inside a row that repeat on every row,
   such as a pin, a revert or a row menu.
 - `--pill-radius` is for the phone pages only.

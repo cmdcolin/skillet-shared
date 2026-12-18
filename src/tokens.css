@@ -60,8 +60,11 @@
   --space-xl: 16px;
   --space-2xl: 24px;
 
-  /* A control's corner, and a pill's at any height. */
+  /* A control's corner, a floating box's (a menu, a popover, a sheet), a
+     modal card's, and a pill's at any height. */
   --ctl-radius: 3px;
+  --surface-radius: 4px;
+  --card-radius: 8px;
   --pill-radius: 999px;
 
   /* The fill of the one chosen among several (a segment, a tab, an open

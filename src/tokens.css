@@ -46,6 +46,17 @@
   --fs-md: 0.875rem; /* 14px */
   --fs-lg: 1rem; /* 16px */
   --fs-xl: 1.25rem; /* 20px */
+
+  /* The reading scale, for the site's pages: the home page, the guide, the
+     blog and the rest. The --fs steps above are for an app's dense panel, and
+     a page meant to be read sets its body at 16px and steps from there. */
+  --read-xs: 0.75rem; /* 12px */
+  --read-sm: 0.875rem; /* 14px */
+  --read: 1rem; /* 16px */
+  --read-md: 1.125rem; /* 18px */
+  --read-lg: 1.25rem; /* 20px */
+  --read-xl: 1.5rem; /* 24px */
+  --read-2xl: 2rem; /* 32px */
   /* Prose wraps to three to five lines in a narrow panel, where 1.2 is
      unreadable. */
   --prose-lh: 1.45;

@@ -114,7 +114,8 @@ section {
   font-size: var(--read-sm);
   white-space: nowrap;
 }
-.barNav a:hover {
+.barNav a:hover,
+.barNav a[aria-current='page'] {
   color: var(--fg);
 }
 .barEnd {

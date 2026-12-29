@@ -94,6 +94,7 @@
     "firebase": "13.1.0",
     "oxfmt": "^0.77.0",
     "oxlint": "^1.92.0",
+    "puppeteer-core": "^26.3.0",
     "tsrs": "0.23.0-ts7.1.0-beta",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"

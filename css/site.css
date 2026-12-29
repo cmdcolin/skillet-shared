@@ -147,6 +147,16 @@ section {
   justify-content: center;
   min-width: 8.5rem;
 }
+/* A tablet has room for the links once the account gives up its words. */
+@media (max-width: 56rem) {
+  #why,
+  .barLabel {
+    display: none;
+  }
+  .barEnd .btn {
+    min-width: 0;
+  }
+}
 .barEnd .barMenuBtn,
 .barMenu {
   display: none;
@@ -155,9 +165,7 @@ section {
   .barIn {
     gap: 0 0.75rem;
   }
-  .barNav,
-  #why,
-  .barLabel {
+  .barNav {
     display: none;
   }
   .barBrand {
@@ -165,9 +173,6 @@ section {
   }
   .barEnd {
     gap: 0.5rem;
-  }
-  .barEnd .btn {
-    min-width: 0;
   }
   #signIn,
   .barEnd .barMenuBtn {

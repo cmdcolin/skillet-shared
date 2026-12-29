@@ -139,13 +139,17 @@ section {
   flex: none;
 }
 /* On a phone the bar keeps the brand and the two buttons it exists for. The
-   destinations are in the footer and the rail, "Why sign in?" is asked again
+   destinations move into the menu, "Why sign in?" is asked again
    under the hero, and the sign-in button keeps its icon and its label for
    screen readers. The narrowest phones keep the logo without the name. */
 .barEnd .btn {
   white-space: nowrap;
   justify-content: center;
   min-width: 8.5rem;
+}
+.barEnd .barMenuBtn,
+.barMenu {
+  display: none;
 }
 @media (max-width: 44rem) {
   .barIn {
@@ -165,8 +169,39 @@ section {
   .barEnd .btn {
     min-width: 0;
   }
-  #signIn {
+  #signIn,
+  .barEnd .barMenuBtn {
     padding-inline: 0.55rem;
+  }
+  .barEnd .barMenuBtn {
+    display: inline-flex;
+  }
+  /* A popover sits in the top layer, so its place is measured from the page:
+     under the 56px bar, at the bar's own right edge. */
+  .barMenu:popover-open {
+    display: grid;
+    position: absolute;
+    inset: calc(56px + 0.3rem) max(1.15rem, env(safe-area-inset-right)) auto
+      auto;
+    min-width: 12rem;
+    margin: 0;
+    padding: 0.4rem;
+    border: 1px solid var(--border-faint);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    box-shadow: var(--shadow-pop);
+  }
+  .barMenu a {
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.35rem;
+    color: var(--fg2);
+    text-decoration: none;
+    font-size: var(--read);
+  }
+  .barMenu a:hover,
+  .barMenu a[aria-current='page'] {
+    background: var(--bg);
+    color: var(--fg);
   }
 }
 @media (max-width: 23rem) {

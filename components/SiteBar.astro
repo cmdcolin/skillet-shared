@@ -72,6 +72,32 @@ const { site, account = true, current } = Astro.props
       <a class="btn primary slim" href={site.app}>
         Open the app →
       </a>
+      {/* A phone has no room for the links, so it opens them from here. */}
+      <button
+        class="btn slim barMenuBtn"
+        type="button"
+        aria-label="Menu"
+        popovertarget="barMenu"
+      >
+        <svg
+          class="ico"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
     </div>
   </div>
+  <nav class="barMenu" id="barMenu" aria-label="Site menu" popover>
+    {site.nav.map(([href, label]) => (
+      <a href={href} aria-current={href === current ? 'page' : undefined}>
+        {label}
+      </a>
+    ))}
+  </nav>
 </header>

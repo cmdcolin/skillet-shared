@@ -151,7 +151,10 @@ export function suggestItemName(
   const stem = clean === '' ? fallback : clean
   if (!items.some(item => item.name === stem)) return stem
   for (let n = 2; n < 1000; n++) {
-    const candidate = `${stem} ${n}`
+    const suffix = ` ${n}`
+    // Saving trims a name to its limit, so the stem makes room for the number.
+    const room = stem.slice(0, ITEM_NAME_MAX - suffix.length).trimEnd()
+    const candidate = room + suffix
     if (!items.some(item => item.name === candidate)) return candidate
   }
   return stem

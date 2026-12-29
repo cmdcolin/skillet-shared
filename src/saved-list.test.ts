@@ -54,6 +54,19 @@ test('the suggestion counts up only once the name is taken', () => {
   expect(suggestItemName([], '', 'my item')).toBe('my item')
 })
 
+test.each([37, 38, 39, 40])(
+  'saving a %i-character name under its suggestion never replaces another',
+  length => {
+    const base = 'x'.repeat(length)
+    let list = upsertItem([], base, 'p=1')
+    for (let n = 2; n <= 12; n++) {
+      list = upsertItem(list, suggestItemName(list, base, 'my item'), `p=${n}`)
+      expect(list).toHaveLength(n)
+    }
+    expect(list[0]!.query).toBe('p=1')
+  },
+)
+
 test('a stored list drops whatever is not a voice', () => {
   expect(
     readItems([

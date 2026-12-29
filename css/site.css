@@ -168,8 +168,17 @@ section {
   .barNav {
     display: none;
   }
+  /* The name gives way first where a wide font leaves the bar short of room. */
   .barBrand {
+    min-width: 0;
     margin-right: auto;
+  }
+  .barBrand img {
+    flex: none;
+  }
+  .barBrand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .barEnd {
     gap: 0.5rem;
